@@ -4,11 +4,12 @@ const {
   getUsers,
   getUserByUsername,
 } = require("../controllers/userController");
+const userAuth = require("../middleware/userAuth");
 
 const router = express.Router();
 
 router.post("/", createUser);
-router.get("/", getUsers);
-router.get("/search", getUserByUsername); // /user/search?username=abc
+router.get("/", userAuth, getUsers);
+router.get("/search", userAuth, getUserByUsername); // /user/search?username=abc
 
 module.exports = router;
